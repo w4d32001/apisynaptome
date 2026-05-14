@@ -5,6 +5,9 @@ import { UserModule } from './contexts/users/infrastructure/user.module';
 import { RoleModule } from './contexts/roles/infrastructure/role.module';
 import { UserEntity } from './contexts/users/infrastructure/database/entities/user.entity';
 import { RoleEntity } from './contexts/roles/infrastructure/database/entities/role.entity';
+import { APP_GUARD } from '@nestjs/core';
+import { ClerkAuthGuard } from './contexts/shared/infrastructure/http/guards/clerk-auth.guard';
+import { WebhookModule } from './contexts/webhooks/infrastructure/webhook.module';
 
 @Module({
   imports: [
@@ -28,8 +31,14 @@ import { RoleEntity } from './contexts/roles/infrastructure/database/entities/ro
     }),
     RoleModule,
     UserModule,
+    WebhookModule,
   ],
   controllers: [],
-  providers: [],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: ClerkAuthGuard,
+    },
+  ],
 })
 export class AppModule {}

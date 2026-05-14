@@ -1,9 +1,10 @@
 import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
-import { RoleRepository } from "../../../domain/role.repository";
+import { RoleRepository, RoleFilter } from "../../../domain/role.repository";
 import { Role } from "../../../domain/role";
 import { RoleEntity } from "../entities/role.entity";
+import { PaginatedResult } from "../../../../shared/domain/paginated-result";
 
 @Injectable()
 export class TypeOrmRoleRepository implements RoleRepository {
@@ -37,9 +38,28 @@ export class TypeOrmRoleRepository implements RoleRepository {
 		return this.toDomain(savedEntity);
 	}
 
-	async findAll(): Promise<Role[]> {
-		const entities = await this.repository.find();
-		return entities.map(this.toDomain);
+	async findAll(filter?: RoleFilter): Promise<PaginatedResult<Role>> {
+		const page = filter?.page || 1;
+		const limit = filter?.limit || 10;
+		const skip = (page - 1) * limit;
+
+		const queryBuilder = this.repository.createQueryBuilder("role");
+
+		if (filter?.name) {
+			queryBuilder.andWhere("role.name ILIKE :name", { name: `%${filter.name}%` });
+		}
+
+		queryBuilder.skip(skip).take(limit);
+
+		const [entities, total] = await queryBuilder.getManyAndCount();
+
+		return {
+			items: entities.map(entity => this.toDomain(entity)),
+			total,
+			page,
+			limit,
+			totalPages: Math.ceil(total / limit),
+		};
 	}
 
 	async findById(id: string): Promise<Role | null> {

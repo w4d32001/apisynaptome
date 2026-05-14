@@ -4,7 +4,6 @@ export interface PrimitiveUser {
 	id?: string;
 	name: string;
 	email: string;
-	password: string;
 	role_id?: string;
 }
 

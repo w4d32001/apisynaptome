@@ -8,6 +8,7 @@ import { GetAllUsersUseCase } from "../application/get-all-users-use-case/get-al
 import { GetUserByIdUseCase } from "../application/get-user-by-id-use-case/get-user-by-id-use-case";
 import { UpdateUserUseCase } from "../application/update-user-use-case/update-user-use-case";
 import { DeleteUserUseCase } from "../application/delete-user-use-case/delete-user-use-case";
+import { SyncUserUseCase } from "../application/sync-user-use-case/sync-user-use-case";
 import { UserController } from "./http/user.controller";
 
 @Module({
@@ -23,6 +24,7 @@ import { UserController } from "./http/user.controller";
 		GetUserByIdUseCase,
 		UpdateUserUseCase,
 		DeleteUserUseCase,
+		SyncUserUseCase,
 	],
 	exports: [UserRepository],
 })
