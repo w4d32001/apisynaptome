@@ -1,11 +1,7 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { PrimitiveRole, Role } from "../../domain/role";
 import { RoleRepository } from "../../domain/role.repository";
-
-export class UpdateRoleDto {
-	name?: string;
-	description?: string;
-}
+import { UpdateRoleDto } from "./update-role.dto";
 
 @Injectable()
 export class UpdateRoleUseCase {
