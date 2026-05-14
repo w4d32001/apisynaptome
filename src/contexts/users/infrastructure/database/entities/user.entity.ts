@@ -1,9 +1,9 @@
-import { Entity, Column, PrimaryGeneratedColumn, ManyToOne, JoinColumn } from "typeorm";
+import { Entity, Column, PrimaryColumn, ManyToOne, JoinColumn } from "typeorm";
 import { RoleEntity } from "../../../../roles/infrastructure/database/entities/role.entity";
 
 @Entity("users")
 export class UserEntity {
-	@PrimaryGeneratedColumn("uuid")
+	@PrimaryColumn({ type: "varchar", length: 150 })
 	id: string;
 
 	@Column({ type: "varchar", length: 150 })
@@ -11,9 +11,6 @@ export class UserEntity {
 
 	@Column({ type: "varchar", length: 150, unique: true })
 	email: string;
-
-	@Column({ type: "varchar", length: 255 })
-	password: string;
 
 	@Column({ type: "uuid", nullable: true })
 	role_id: string;

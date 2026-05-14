@@ -19,7 +19,6 @@ export class UpdateUserUseCase {
 			id: primitive.id,
 			name: dto.name ?? primitive.name,
 			email: dto.email ?? primitive.email,
-			password: dto.password ?? primitive.password,
 			role_id: dto.role_id !== undefined ? dto.role_id : primitive.role_id,
 		});
 

@@ -5,7 +5,7 @@ import { GetRoleByIdUseCase } from "../../application/get-role-by-id-use-case/ge
 import { UpdateRoleUseCase } from "../../application/update-role-use-case/update-role-use-case";
 import { DeleteRoleUseCase } from "../../application/delete-role-use-case/delete-role-use-case";
 import { CreateRoleDto } from "../../application/create-role-use-case/create-role.dto";
-import { UpdateRoleDto } from "../../application/update-role-use-case/update-role-use-case";
+import { UpdateRoleDto } from "../../application/update-role-use-case/update-role.dto";
 import { RoleFilterDto } from "../../application/get-all-roles-use-case/role-filter.dto";
 
 @Controller("roles")

@@ -18,7 +18,6 @@ export class TypeOrmUserRepository implements UserRepository {
 			id: entity.id,
 			name: entity.name,
 			email: entity.email,
-			password: entity.password,
 			role_id: entity.role_id,
 		});
 	}
@@ -31,7 +30,6 @@ export class TypeOrmUserRepository implements UserRepository {
 		}
 		entity.name = primitive.name;
 		entity.email = primitive.email;
-		entity.password = primitive.password;
 		if (primitive.role_id !== undefined) {
 			entity.role_id = primitive.role_id;
 		}
