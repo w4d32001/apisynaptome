@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Get, Param, Put, Delete, HttpCode, HttpStatus } from "@nestjs/common";
+import { Controller, Post, Body, Get, Param, Put, Delete, HttpCode, HttpStatus, Query } from "@nestjs/common";
 import { CreateUserUseCase } from "../../application/create-user-use-case/create-user-use-case";
 import { GetAllUsersUseCase } from "../../application/get-all-users-use-case/get-all-users-use-case";
 import { GetUserByIdUseCase } from "../../application/get-user-by-id-use-case/get-user-by-id-use-case";
@@ -6,6 +6,7 @@ import { UpdateUserUseCase } from "../../application/update-user-use-case/update
 import { DeleteUserUseCase } from "../../application/delete-user-use-case/delete-user-use-case";
 import { CreateUserDto } from "../../application/create-user-use-case/create-user.dto";
 import { UpdateUserDto } from "../../application/update-user-use-case/update-user.dto";
+import { UserFilterDto } from "../../application/get-all-users-use-case/user-filter.dto";
 
 @Controller("users")
 export class UserController {
@@ -23,8 +24,8 @@ export class UserController {
 	}
 
 	@Get()
-	async findAll() {
-		return this.getAllUsersUseCase.execute();
+	async findAll(@Query() filter: UserFilterDto) {
+		return this.getAllUsersUseCase.execute(filter);
 	}
 
 	@Get(":id")
